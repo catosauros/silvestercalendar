@@ -1,0 +1,36 @@
+/* Colours: change these to restyle everything */
+:root{--bg:#fbf6ee;--veil:rgba(251,246,238,.72);--card:#fff;--ink:#2b2320;--mute:#7a6e66;--acc:#c0392b;--acc2:#2f6b4f;--line:#e7dccd;--lock:#efe7da}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1816;--veil:rgba(28,24,22,.78);--card:#2a2421;--ink:#f3ebe3;--mute:#a89b90;--acc:#e0584a;--acc2:#3f8a68;--line:#3b332e;--lock:#26201d}}
+*{box-sizing:border-box}
+
+/* Page background */
+body{display:flex;flex-direction:column;justify-content:center;margin:0;min-height:100vh;color:var(--ink);font-family:'Nunito',sans-serif;line-height:1.5;background-color:var(--bg);
+  background-image:url("./images/background.png");
+  background-size:cover;background-position:center top;background-attachment:fixed}
+main{max-width:860px;margin:24px auto;padding:24px 18px;background:var(--veil);border-radius:22px;backdrop-filter:blur(2px)}
+@media (max-width:800px){main{margin:24px 0;padding:18px;border-radius:0;min-height:0}}
+header{text-align:center;margin-bottom:22px}
+h1{font-family:'Caveat',cursive;font-size:clamp(2.2rem,7vw,3.2rem);font-weight:600;margin:0 0 4px}
+.sub{color:var(--mute);margin:0}
+
+/* Doors */
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,90px));justify-content:center;gap:8px}
+.weekday-heading{text-align:center;color:var(--mute);font-size:.75rem;font-weight:700}
+.door{aspect-ratio:1;width:min(100%,112px);border-radius:14px;background:linear-gradient(145deg,#d7edfa,#b5d9f0);color:#29485d;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer}
+.door b{font-family:'Caveat',cursive;font-size:1.7rem;font-weight:700}
+.door small{font-size:.7rem;opacity:.85}
+.door.today{outline:2px solid var(--acc);outline-offset:1px}
+.door.locked{background:var(--lock);color:var(--mute);cursor:not-allowed}
+@media (max-width:800px){.grid{grid-template-columns:repeat(7,minmax(54px,1fr));overflow-x:auto;gap:6px}.door b{font-size:1.2rem}.door small{font-size:.55rem}}
+
+/* Pop-ups: opened with no JavaScript, using the #day-N in the address */
+.modal{display:none;position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;padding:18px}
+.modal:target{display:flex}
+.backdrop{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.box{position:relative;background:var(--card);border-radius:16px;padding:22px;max-width:460px;width:100%;max-height:88vh;overflow:auto}
+.meta{font-size:.8rem;color:var(--mute);margin:0 0 8px}
+.box img{display:block;width:100%;max-height:50vh;object-fit:cover;border-radius:12px}
+.msg{white-space:pre-wrap;font-size:1.1rem;margin:12px 0 16px;overflow-wrap:anywhere}
+.msg a{color:var(--acc)}
+.btn{display:inline-block;font:inherit;border-radius:10px;padding:9px 16px;background:var(--acc);color:#fff;text-decoration:none;margin-right:6px}
+.btn.alt{background:var(--mute)}
