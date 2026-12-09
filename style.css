@@ -21,7 +21,12 @@ h1{font-family:'Caveat',cursive;font-size:clamp(2.2rem,7vw,3.2rem);font-weight:6
 .door small{font-size:.7rem;opacity:.85}
 .door.today{outline:2px solid var(--acc);outline-offset:1px}
 .door.locked{background:var(--lock);color:var(--mute);cursor:not-allowed}
-@media (max-width:800px){.grid{grid-template-columns:repeat(7,minmax(54px,1fr));overflow-x:auto;gap:6px}.door b{font-size:1.2rem}.door small{font-size:.55rem}}
+@media (max-width:800px){
+  .grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .door{border-radius:9px}
+  .door b{font-size:clamp(.9rem,4.5vw,1.15rem)}
+  .door small{font-size:clamp(.42rem,2.1vw,.52rem);line-height:1.2}
+}
 
 /* Pop-ups: opened with no JavaScript, using the #day-N in the address */
 .modal{display:none;position:fixed;inset:0;z-index:5;align-items:center;justify-content:center;padding:18px}
